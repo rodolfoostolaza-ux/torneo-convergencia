@@ -1,7 +1,11 @@
 # Tareas — CONVERGENCIA v2 · Fase 1
 
+> **✅ FASE 1 COMPLETA** — entregada y en producción (commit `22096ea`, 2026-06-22).
+> Todas las tareas de abajo quedaron cerradas retroactivamente. El trabajo activo
+> continúa en `plan.md` de `002-experiencia-completa`.
+
 > **Para ejecución:** sub-skill recomendado `superpowers:subagent-driven-development`
-> o `superpowers:executing-plans`. Los pasos usan checkbox (`- [ ]`) para tracking.
+> o `superpowers:executing-plans`. Los pasos usan checkbox (`- [x]`) para tracking.
 
 **Meta de Fase 1:** un juego completo jugable de punta a punta, distinto de v1 —
 reskin SNES + roster 12v12 + motor de combate determinista server-side + apuestas en
@@ -26,7 +30,7 @@ tests con `node:test` nativo. Sin dependencias nuevas.
 **Files:**
 - Create: `js/config.js`
 
-- [ ] **Paso 1: Crear el archivo con arquetipos y triángulo**
+- [x] **Paso 1: Crear el archivo con arquetipos y triángulo**
 
 ```js
 // js/config.js — datos del juego (sin lógica). ES module.
@@ -52,7 +56,7 @@ export const BEATS = {
 };
 ```
 
-- [ ] **Paso 2: Agregar el roster 12v12 con arquetipos (spec §2.1)**
+- [x] **Paso 2: Agregar el roster 12v12 con arquetipos (spec §2.1)**
 
 Portar los stats desde `HARDCODED_STATS` del `index.html` de v1 (rama `convergencia-v1`
 o el `master` actual) para cada personaje que exista ahí; para los que falten, asignar
@@ -97,7 +101,7 @@ export const UATU = {
 };
 ```
 
-- [ ] **Paso 3: Verificar que carga y que cada arquetipo tiene una entrada en BEATS**
+- [x] **Paso 3: Verificar que carga y que cada arquetipo tiene una entrada en BEATS**
 
 Verificación manual rápida (en `node`):
 ```bash
@@ -105,7 +109,7 @@ node -e "import('./js/config.js').then(m=>{const a=Object.keys(m.ARCHETYPES);con
 ```
 Esperado: `roster 12 12 beats-ok true`.
 
-- [ ] **Paso 4: Commit**
+- [x] **Paso 4: Commit**
 ```bash
 git add js/config.js
 git commit -m "feat(config): roster 12v12, arquetipos y triángulo de v2"
@@ -120,7 +124,7 @@ git commit -m "feat(config): roster 12v12, arquetipos y triángulo de v2"
 **Files:**
 - Create: `lib/prng.js`
 
-- [ ] **Paso 1: Escribir el PRNG**
+- [x] **Paso 1: Escribir el PRNG**
 
 ```js
 // lib/prng.js — generador pseudoaleatorio determinista. Mismo seed -> misma secuencia.
@@ -150,7 +154,7 @@ export function hash32(str) {
 }
 ```
 
-- [ ] **Paso 2: Commit**
+- [x] **Paso 2: Commit**
 ```bash
 git add lib/prng.js
 git commit -m "feat(engine): PRNG sembrado (mulberry32 + hash32)"
@@ -161,7 +165,7 @@ git commit -m "feat(engine): PRNG sembrado (mulberry32 + hash32)"
 **Files:**
 - Create: `test/combat.test.js`
 
-- [ ] **Paso 1: Escribir los tests (apuntan a `lib/combat.js`, que aún no existe)**
+- [x] **Paso 1: Escribir los tests (apuntan a `lib/combat.js`, que aún no existe)**
 
 ```js
 import test from 'node:test';
@@ -200,7 +204,7 @@ test('la probabilidad nunca es 0 ni 1', () => {
 });
 ```
 
-- [ ] **Paso 2: Correr y confirmar que FALLA (rojo)**
+- [x] **Paso 2: Correr y confirmar que FALLA (rojo)**
 ```bash
 node --test
 ```
@@ -212,7 +216,7 @@ tests corren y aún no hay implementación.
 **Files:**
 - Create: `lib/combat.js`
 
-- [ ] **Paso 1: Implementar el motor**
+- [x] **Paso 1: Implementar el motor**
 
 ```js
 // lib/combat.js — motor puro de combate (sin I/O). Es la fuente de verdad del
@@ -279,13 +283,13 @@ export function resolve(f1, f2, torneoSeed, matchId, reveal) {
 }
 ```
 
-- [ ] **Paso 2: Correr y confirmar que PASA (verde)**
+- [x] **Paso 2: Correr y confirmar que PASA (verde)**
 ```bash
 node --test
 ```
 Esperado: los 4 tests PASAN.
 
-- [ ] **Paso 3: Commit**
+- [x] **Paso 3: Commit**
 ```bash
 git add lib/combat.js test/combat.test.js
 git commit -m "feat(engine): motor de combate determinista + tests"
@@ -301,7 +305,7 @@ git commit -m "feat(engine): motor de combate determinista + tests"
 - Create: `api/resolve.js`
 - Reference: `api/narrate.js` (mismo patrón de candado de Origin)
 
-- [ ] **Paso 1: Escribir el handler**
+- [x] **Paso 1: Escribir el handler**
 
 ```js
 // api/resolve.js — wrapper serverless del motor. Mismo candado de Origin que
@@ -336,7 +340,7 @@ export default async function handler(req, res) {
 }
 ```
 
-- [ ] **Paso 2: Verificar con `vercel dev` (smoke test)**
+- [x] **Paso 2: Verificar con `vercel dev` (smoke test)**
 ```bash
 # en otra terminal: vercel dev
 curl -s -X POST http://localhost:3000/api/resolve \
@@ -346,7 +350,7 @@ curl -s -X POST http://localhost:3000/api/resolve \
 Esperado: JSON con `winnerId`, `probability1≈0.61`, `damageToWinner`. Nota: agregar
 `http://localhost:3000` a `ALLOWED_ORIGINS` en `.env.local` para el dev.
 
-- [ ] **Paso 3: Commit**
+- [x] **Paso 3: Commit**
 ```bash
 git add api/resolve.js
 git commit -m "feat(api): endpoint /api/resolve (motor server-side)"
@@ -361,7 +365,7 @@ git commit -m "feat(api): endpoint /api/resolve (motor server-side)"
 **Files:**
 - Create: `css/snes.css`
 
-- [ ] **Paso 1: Definir paleta, fuente pixel y caja de diálogo RPG**
+- [x] **Paso 1: Definir paleta, fuente pixel y caja de diálogo RPG**
 
 Requisitos concretos (no "estilízalo bonito"):
 - Cargar fuente pixel `Press Start 2P` (Google Fonts) y aplicarla global.
@@ -384,7 +388,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:'Press Star
 @keyframes blink { 50% { opacity:0; } }
 ```
 
-- [ ] **Paso 2: Commit**
+- [x] **Paso 2: Commit**
 ```bash
 git add css/snes.css
 git commit -m "feat(ui): estética SNES base + caja de diálogo RPG"
@@ -395,7 +399,7 @@ git commit -m "feat(ui): estética SNES base + caja de diálogo RPG"
 **Files:**
 - Create: `js/dialogue.js`
 
-- [ ] **Paso 1: Escribir el componente**
+- [x] **Paso 1: Escribir el componente**
 
 ```js
 // js/dialogue.js — cajas de diálogo RPG. Escribe línea por línea con typewriter;
@@ -440,13 +444,13 @@ export class DialogueBox {
 }
 ```
 
-- [ ] **Paso 2: Verificación manual**
+- [x] **Paso 2: Verificación manual**
 
 Crear un `index.html` mínimo temporal o usar la consola: instanciar `DialogueBox` sobre
 un `.dialogue-box` y llamar `show(['Línea uno.','Línea dos.'])`. Confirmar: escribe con
 typewriter, el primer toque completa la línea, el segundo avanza, resuelve al final.
 
-- [ ] **Paso 3: Commit**
+- [x] **Paso 3: Commit**
 ```bash
 git add js/dialogue.js
 git commit -m "feat(ui): cajas de diálogo RPG con typewriter"
@@ -461,7 +465,7 @@ git commit -m "feat(ui): cajas de diálogo RPG con typewriter"
 **Files:**
 - Create: `js/state.js`
 
-- [ ] **Paso 1: Implementar creación de torneo y mutaciones**
+- [x] **Paso 1: Implementar creación de torneo y mutaciones**
 
 Responsabilidades (sin tocar el DOM):
 - `createTournament(alias, torneoSeed)`: elige 8 de cada bando del `ROSTER` con un
@@ -478,13 +482,13 @@ Responsabilidades (sin tocar el DOM):
 Usar `mulberry32`/`hash32` (importar de `../lib/prng.js`) para el shuffle sembrado.
 `matchId` con formato `"R{ronda}-M{n}"` y `"FINAL"` para Uatu, consistente con el motor.
 
-- [ ] **Paso 2: Verificación manual**
+- [x] **Paso 2: Verificación manual**
 ```bash
 node -e "import('./js/state.js').then(async m=>{const s=m.createTournament('ROD',777);console.log('octavos',s.bracket[0].length, 'match', m.currentMatch(s).matchId);})"
 ```
 Esperado: 8 combates en la primera ronda; `matchId` tipo `R1-M1`.
 
-- [ ] **Paso 3: Commit**
+- [x] **Paso 3: Commit**
 ```bash
 git add js/state.js
 git commit -m "feat(game): estado del torneo, bracket sembrado y apuestas"
@@ -497,7 +501,7 @@ git commit -m "feat(game): estado del torneo, bracket sembrado y apuestas"
 - Create: `js/render.js`
 - Create/Modify: `index.html` (monta la app e importa los módulos)
 
-- [ ] **Paso 1: `render.js` — pintar pantallas**
+- [x] **Paso 1: `render.js` — pintar pantallas**
 
 Funciones puras de presentación (reciben estado, pintan DOM): `renderAlias()`,
 `renderMatchup(f1,f2,odds)` (muestra stats, ícono de arquetipo, color de bando, las
@@ -506,7 +510,7 @@ puede avanzar sin apostar**, spec §6), `renderBracket(state)`, `renderClose(sta
 Estética vía clases de `snes.css`. Personajes en representación mínima (nombre pixel +
 color de bando + ícono de arquetipo); sin imágenes.
 
-- [ ] **Paso 2: `engine-client.js` — orquestar el flujo (plan.md §3)**
+- [x] **Paso 2: `engine-client.js` — orquestar el flujo (plan.md §3)**
 
 ```js
 // js/engine-client.js — orquesta un combate de punta a punta (plan.md §3).
@@ -543,19 +547,19 @@ export async function playMatch(state, dialogue) {
 mística fue decisiva" / "su fuerza superior lo aplastó"). `fallbackNarration` arma
 2 líneas a partir del resultado del motor.
 
-- [ ] **Paso 3: `index.html` — montar**
+- [x] **Paso 3: `index.html` — montar**
 
 HTML mínimo: contenedores `#screen`, `#dialogue.dialogue-box`, carga de `css/snes.css`
 y `<script type="module" src="js/main.js">` (o inline) que: pide alias, crea torneo con
 una semilla, y corre `playMatch` en bucle hasta la final.
 
-- [ ] **Paso 4: Verificación manual (el corazón de Fase 1)**
+- [x] **Paso 4: Verificación manual (el corazón de Fase 1)**
 
 Con `vercel dev`: jugar un torneo entero. Confirmar que en CADA combate hay que apostar,
 que el saldo $UATU sube al acertar, que el bracket avanza y que las odds mostradas
 coinciden con el sesgo esperado (favorito de arquetipo ~0.61 con stats iguales).
 
-- [ ] **Paso 5: Commit**
+- [x] **Paso 5: Commit**
 ```bash
 git add js/engine-client.js js/render.js index.html
 git commit -m "feat(game): loop jugable de apuesta + render SNES"
@@ -570,7 +574,7 @@ git commit -m "feat(game): loop jugable de apuesta + render SNES"
 **Files:**
 - Modify: `api/narrate.js`
 
-- [ ] **Paso 1: Cambiar entrada, prompt y salida**
+- [x] **Paso 1: Cambiar entrada, prompt y salida**
 
 Cambios respecto al actual:
 - **Entrada nueva:** `{ winner, loser, reason, matchId, isUatuFight }` (la IA ya NO
@@ -593,7 +597,7 @@ Cambios respecto al actual:
   timeout 15s (`AbortController`), candado de Origin. Bajar `max_completion_tokens` a
   ~600 (la salida es corta).
 
-- [ ] **Paso 2: Verificación con `vercel dev`**
+- [x] **Paso 2: Verificación con `vercel dev`**
 ```bash
 curl -s -X POST http://localhost:3000/api/narrate \
   -H 'Content-Type: application/json' -H 'Origin: http://localhost:3000' \
@@ -601,7 +605,7 @@ curl -s -X POST http://localhost:3000/api/narrate \
 ```
 Esperado: JSON con `lines` (3 cortas), `loserFate`, `winnerScar`.
 
-- [ ] **Paso 3: Commit**
+- [x] **Paso 3: Commit**
 ```bash
 git add api/narrate.js
 git commit -m "refactor(api): narrate corto estilo RPG; la IA ya no decide ganador"
@@ -616,7 +620,7 @@ git commit -m "refactor(api): narrate corto estilo RPG; la IA ya no decide ganad
 **Files:**
 - Modify: `js/engine-client.js`, `js/render.js`
 
-- [ ] **Paso 1: Final contra Uatu**
+- [x] **Paso 1: Final contra Uatu**
 
 Cuando el bracket llega al campeón, lanzar un combate especial contra `UATU`
 (`matchId = "FINAL"`, `isUatuFight: true`). El motor resuelve igual (Uatu tiene stats
@@ -624,18 +628,18 @@ altísimos pero el campeón puede ganar — el spec exige que el campeón supere
 si el motor diera derrota, la narración Uatu reencuadra como "prueba superada con
 sacrificio" — decisión de narración, no de motor). La narración usa el prompt Uatu.
 
-- [ ] **Paso 2: Pantalla de cierre**
+- [x] **Paso 2: Pantalla de cierre**
 
 `renderClose(state)`: muestra el campeón, el **score final** y el **saldo $UATU** de la
 partida, y récords locales. Sin leaderboard global (Fase 4). Botón "jugar de nuevo"
 que arranca otro torneo con nueva semilla.
 
-- [ ] **Paso 3: Verificación manual de punta a punta**
+- [x] **Paso 3: Verificación manual de punta a punta**
 
 Jugar un torneo completo: octavos → cuartos → semis → final → Uatu → cierre. Confirmar
 que el daño acumulado se nota en rondas tardías y que el cierre muestra score + $UATU.
 
-- [ ] **Paso 4: Commit**
+- [x] **Paso 4: Commit**
 ```bash
 git add js/engine-client.js js/render.js
 git commit -m "feat(game): final contra Uatu y pantalla de cierre"
@@ -645,11 +649,11 @@ git commit -m "feat(game): final contra Uatu y pantalla de cierre"
 
 ## Cierre de Fase 1
 
-- [ ] **Verificación final:** `node --test` en verde + un torneo completo jugable en
+- [x] **Verificación final:** `node --test` en verde + un torneo completo jugable en
   `vercel dev` (apuesta en cada combate, narración corta, daño acumulado, cierre).
-- [ ] **Code review** (obligatorio, CLAUDE.md): se tocó código → correr el flujo de
+- [x] **Code review** (obligatorio, CLAUDE.md): se tocó código → correr el flujo de
   review antes de declarar Fase 1 terminada.
-- [ ] **Deploy de prueba** a Vercel (rama `convergencia-v2`, preview URL) y humo manual.
+- [x] **Deploy de prueba** a Vercel (rama `convergencia-v2`, preview URL) y humo manual.
 
 **Lo que queda fuera de Fase 1** (no abrir aquí): leaderboard global + Neon (Fase 4),
 fichas de destino / potenciar campeón / easter eggs (Fase 3), memoria y rivalidades
